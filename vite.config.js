@@ -11,6 +11,14 @@ if (!base.startsWith('/') || !base.endsWith('/')) {
 export default defineConfig({
   base,
   plugins: [portraitPlugin(base), {
+    name: 'portfolio-pigeon',
+    transformIndexHtml: {
+      order: 'pre',
+      handler() {
+        return [{ tag: 'script', attrs: { type: 'module', src: '/src/pigeon.js' }, injectTo: 'body' }];
+      },
+    },
+  }, {
     name: 'optional-resume',
     transformIndexHtml(html) {
       const available = existsSync(fileURLToPath(new URL('./public/resume.pdf', import.meta.url)));
